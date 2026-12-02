@@ -4,12 +4,12 @@ go 1.27
 
 require (
 	git.sr.ht/~mariusor/cache v0.0.0-20260911160635-3a397efbb885
-	git.sr.ht/~mariusor/lw v0.0.0-20260917101519-2e0b081e156c
+	git.sr.ht/~mariusor/lw v0.0.0-20261123081753-504d91c384ed
 	github.com/carlmjohnson/requests v0.26.3
 	github.com/dadrus/httpsig v0.12.0
-	github.com/go-ap/activitypub v0.0.0-20261117195929-f28d9e613601
+	github.com/go-ap/activitypub v0.0.0-20261202082010-c4e0f9f03319
 	github.com/go-ap/errors v0.0.0-20261107170344-5391268d9d2c
-	github.com/go-ap/filters v0.0.0-20261120081820-5ee59de928b0
+	github.com/go-ap/filters v0.0.0-20261202082127-5bf2441e20a5
 	github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894
 	github.com/go-fed/httpsig v1.1.0
 	github.com/google/go-cmp v0.7.0
