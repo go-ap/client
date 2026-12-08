@@ -25,6 +25,13 @@ const (
 
 func ActivityPubBuilder(reqUrl, contentType string, body io.Reader) *requests.Builder {
 	rb := FetchBuilder(reqUrl, http.MethodPost)
+	rb.Header("Accept", defaultAcceptedMediaTypes...)
+	if u, err := rb.URL(); err == nil {
+		rb.Header("Host", u.Host)
+	}
+	if nowish := TimeNow(); !nowish.IsZero() {
+		rb.Header("Date", nowish.Format(http.TimeFormat))
+	}
 	if len(contentType) == 0 {
 		contentType = ContentTypeJsonLD
 	}
@@ -44,6 +51,8 @@ func FetchBuilder(reqUrl, method string) *requests.Builder {
 	if u, err := rb.URL(); err == nil {
 		rb.Header("Host", u.Host)
 	}
-	rb.Header("Date", TimeNow().Format(http.TimeFormat))
+	if nowish := TimeNow(); !nowish.IsZero() {
+		rb.Header("Date", nowish.Format(http.TimeFormat))
+	}
 	return rb
 }
